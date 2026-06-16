@@ -14,7 +14,11 @@ export const stripeWebhook = async (request: Request, response: Response) => {
         try {
             event = stripe.webhooks.constructEvent(request.body, signature as string, endpointSecret);
         } catch (err) {
-            console.log(`⚠️ Webhook signature verification failed.`, err.message);
+            if (err instanceof Error) {
+                console.log(`⚠️ Webhook signature verification failed.`, err.message);
+            } else {
+                console.log(`⚠️ Webhook signature verification failed.`, err);
+            }
             return response.sendStatus(400);
         }
 
